@@ -2,10 +2,11 @@ FROM maven:3.9-eclipse-temurin-25 AS build
 
 WORKDIR /app
 
+COPY settings.xml /root/.m2/settings.xml
 COPY pom.xml .
 COPY src ./src
 
-RUN sleep 30 && mvn -B -U clean package -DskipTests
+RUN mvn -B clean package -DskipTests
 
 FROM eclipse-temurin:25-jre
 
